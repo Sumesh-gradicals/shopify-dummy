@@ -1,19 +1,27 @@
 import Image from "next/image";
 import { shopifyFetch } from "@/lib/shopify";
+import Link from "next/link";
 
 async function getProducts() {
   const data = await shopifyFetch(`
   {
     products(first: 50) {
       edges {
-        node {
-          id
-          title
-          featuredImage { url }
-          priceRange {
-            minVariantPrice { amount }
-          }
-        }
+   node {
+ id
+ title
+ handle
+
+ featuredImage {
+  url
+ }
+
+ priceRange {
+  minVariantPrice {
+   amount
+  }
+ }
+}
       }
     }
   }
@@ -534,10 +542,17 @@ export default async function Home() {
 
                 {/* Overlay */}
                 <div className="card-overlay">
-                  <button className="card-btn">
+                  <Link
+                    href={`/product/${product.node.handle}`}
+                    className="card-btn"
+                    style={{
+                      textDecoration: "none",
+                    }}
+                  >
                     <span>View Object</span>
+
                     <span className="card-btn-icon">→</span>
-                  </button>
+                  </Link>
                 </div>
 
                 {/* Number */}
